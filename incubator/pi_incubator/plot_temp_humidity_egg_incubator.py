@@ -13,7 +13,7 @@ v = "_piV3"
 
 #"2026-03-25_state
 
-df = pd.read_csv( path + "2026-11-02_state"+ v+".csv")
+df = pd.read_csv( path + "2026-11-12_state"+ v+".csv")
 df['datetime'] = pd.to_datetime(df['last_save_timestamp'], unit='s')
 df = df.set_index('datetime')
 print(df.columns)
@@ -30,8 +30,12 @@ final_df.drop(final_df.index[:5], inplace=True)
 # ~ final_df["deltaTthermocouple"] = final_df["thermocouple_1"] - final_df["thermocouple_2"] 
 # ~ final_df = final_df[["temperature_1_C" , "humidity_1", "temperature_2_C" , "humidity_2" , "deltaT" , "deltaTthermocouple", "near_switch" , "far_switch"]].copy()
 
-final_df = final_df[["temperature_1_C" ,"temperature_2_C" , "humidity_1" , "heater_on","target_temperature", 'front_turn_switch', 'rear_turn_switch', 'top_switch' , "CO2ppm"]].copy()
-# ~ final_df = final_df[[ 'front_turn_switch', 'rear_turn_switch']].copy()
+if v ==  "_piV2":
+	final_df = final_df[["venting_state","temperature_1_C" ,"temperature_2_C" , "humidity_1" , "heater_on","target_temperature", 'front_turn_switch', 'rear_turn_switch', 'top_switch' ]].copy()
+
+
+if v == "_piV3":
+	final_df = final_df[["venting_state","temperature_1_C" ,"temperature_2_C" , "humidity_1" , "heater_on","target_temperature", 'front_turn_switch', 'rear_turn_switch', 'top_switch' , "CO2ppm"]].copy()
 
  # ~ state_dict['heating_proportional_Cf'] = 0.2
     # ~ state_dict['heating_integral_Cf'] = 0.00001 #2 p , 0.001i was too big perhaps 
