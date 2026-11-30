@@ -12,12 +12,19 @@ import ujson
 import time
 import ntptime
 
-# Wi-Fi Credentials
-WIFI_SSID = "BELL117"
-WIFI_PASS = "trombone"
+secrets = []
+with open("piv4_google_urls.txt", "r") as f:
+    for line in f:
+        secrets.append(line.strip()) # .strip() removes extra newlines
 
-# Google Apps Script Web App URL
-WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyQ70BQ7cmPdBll7Tb-jkJmAj3xOUXN3mV9mjVtwjuuJ-Y8a2RwucyNh6pxdoZNG5-c/exec"
+
+# Wi-Fi Credentials
+WIFI_SSID = secrets[0]
+WIFI_PASS = secrets[1]
+
+# Google Apps Script Web App URL piv4 
+WEB_APP_URL = secrets[2]
+WEB_STAGE_DATA_URL = secrets[3]
 
 wlan = network.WLAN(network.STA_IF)
 
@@ -192,7 +199,38 @@ def send_data_to_sheets(data_dict):
     except Exception as e:
         print("Error encountered:", e)
 
+def read_stage_data_from_sheets():
+    try:
+    print("Fetching data from Google Sheets...")
+    # urequests handles the HTTPS redirect automatically
+    response = urequests.get(WEB_STAGE_DATA_URL)
+    
+    if response.status_code == 200:
+        # Parse the JSON payload into a Python object
+        sheet_data = ujson.loads(response.text)
+        print("\n--- Data Retrieved Successfully ---")
+        
+        days = []
+        tempC = []
+        humidity = []
+        co2ppm = []
+        # Iterating through the rows
+        for row in sheet_data:
+            print(row)
+            days.append(row[0])
+            tempC.append(row[1])
+            humidity.append(row[2])
+            co2pp.append(row[3])
+            
+        return days, tempC , humidity , co2ppm 
+            
+    else:
+        print(f"Failed to fetch data. Status code: {response.status_code}")
+        
+    response.close()
 
+    except Exception as e:
+        print("An error occurred:", e)
 
 
 
@@ -335,7 +373,7 @@ while True:
         #upload data to google sheets
             
         #update our incubator targets from stage lists
-            
+        days, tempC , humidity , co2ppm  = read_stage_data_from_sheets()
             
         time.sleep(0.1)
         
