@@ -11,15 +11,16 @@ import numpy as np
 webhook_url_path = "/home/carl/Desktop/googlesheetwebhookurl_piv3.txt"
 WEB_APP_URL = ""
 with open(webhook_url_path, 'r', encoding='utf-8') as f:
-    webhook_url = f.read()
-    webhook_url = webhook_url.strip()
-    print(webhook_url)
+    WEB_APP_URL = f.read()
+    WEB_APP_URL = WEB_APP_URL.strip()
+    print(WEB_APP_URL)
 
 
 
 
 
 def send_data_to_sheets(data_dict):
+	global WEB_APP_URL
     payload = data_dict
     headers = {"Content-Type": "application/json"}
     
