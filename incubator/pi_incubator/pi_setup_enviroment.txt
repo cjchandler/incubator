@@ -60,7 +60,7 @@ PATH=/opt/someApp/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/b
 #the crontab just didn't always work... So moved the main loop to systemd. 
 
 #used this command: 
-sudo nano /etc/systemd/system/myscript.service 
+sudo nano /etc/systemd/system/mainloop.service 
 
 #then filled file like this: 
 
@@ -71,7 +71,7 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=simple
-ExecStart=/home/carl/Git_Projects/incubator/incubator/pi_incubator/main_loop_piV2.py
+ExecStart=/home/carl/Git_Projects/incubator/incubator/pi_incubator/main_loop_piV3.py
 Restart=always
 RestartSec = 10
 
@@ -80,22 +80,23 @@ WantedBy=multi-user.target
 
 #then run these commands to start it: 
 sudo systemctl daemon-reload
-sudo systemctl enable myscript.service
-sudo systemctl start myscript.service
+sudo systemctl enable mainloop.service
+sudo systemctl start mainloop.service
 
 #then check status with 
- sudo systemctl status myscript.service
+ sudo systemctl status mainloop.service
  
  
- google sheets webhook data loader: 
-make is executable. first make sure the shebang is correct, then (for whatever the name is in this version)
-$chmod +x main_loop_piV2.py 
+###########################
+google sheets webhook data loader: 
+make it executable. first make sure the shebang is correct, then (for whatever the name is in this version)
+$chmod +x data_piv3_every_2min_to_google_sheet_webhook.py 
 #used this command: 
 sudo nano /etc/systemd/system/sheetswebhook.service 
 then filled file like this: 
 
 [Unit]
-Description=main loop Script
+Description=sheets uplading data Script
 After=multi-user.target
 StartLimitIntervalSec=0
 

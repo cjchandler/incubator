@@ -295,10 +295,10 @@ class main_class: #this has all the objects you need
         self.state_dict['front_turn_switch'] = s2.s.is_pressed
         self.state_dict['rear_turn_switch'] = s1.s.is_pressed
         self.state_dict['top_switch'] = s3.s.is_pressed
-        if CO2 > 4000: 
-            self.state_dict['venting_state'] = True
-        else:
-            self.state_dict['venting_state'] = False
+        # ~ if CO2 > 4000: 
+            # ~ self.state_dict['venting_state'] = True
+        # ~ else:
+            # ~ self.state_dict['venting_state'] = False
    
        
         
@@ -464,14 +464,14 @@ class main_class: #this has all the objects you need
                     
                 
             #open exhuast vent every 3 min          
-            if time.time() - self.state_dict['last_venting_timestamp'] > 60.0*60*24*29:
+            if time.time() - self.state_dict['last_venting_timestamp'] > 60.0*60*4:
                 self.state_dict['venting_state'] = True
                 self.state_dict['last_venting_timestamp'] = time.time()
                 
                 
             #end exhaust fan code 
             if self.state_dict['venting_state'] == True:
-                if time.time() > self.state_dict['last_venting_timestamp'] + 12:
+                if time.time() > self.state_dict['last_venting_timestamp'] + 8:
                     self.state_dict['venting_state'] = False
             
         
