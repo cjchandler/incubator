@@ -154,8 +154,8 @@ while True:
     dT = np.abs(T1 - T2)
     if dT > 0.5:
         send_message(time.ctime() + "piV2 temperature too spread = " + str(T1) + "  ,  " + str(T2) )
-    if T2 > T1 + 0.15:
-        send_message(time.ctime() + "piV2 temperature T2 too big  T1 = " + str(T1) + "  ,T2 =  " + str(T2) )
+#    if T2 > T1 + 0.15:
+#        send_message(time.ctime() + "piV2 temperature T2 too big  T1 = " + str(T1) + "  ,T2 =  " + str(T2) )
 
     if H1 > humidity_max or H1 < humidity_min: 
         send_message(time.ctime() + "piV2 humidity out of range = " + str(H1))
@@ -165,10 +165,10 @@ while True:
     print( "turning = " , m1 , m2)
 
     if m1 > 0.7 or m1 < 0.3:
-        send_message(time.ctime() + "piV2 turning mean 2 = " + str(m2) +" piV2 turning mean 1 = " + str(m1))
+        pass #send_message(time.ctime() + "piV2 turning mean 2 = " + str(m2) +" piV2 turning mean 1 = " + str(m1))
 
     if m2 > 0.7 or m2 < 0.3:
-            send_message(time.ctime() + "piV2 turning mean 2 = " + str(m2) +" piV2 turning mean 1 = " + str(m1))
+        pass#    send_message(time.ctime() + "piV2 turning mean 2 = " + str(m2) +" piV2 turning mean 1 = " + str(m1))
                 
 
 
