@@ -26,14 +26,14 @@ def send_data_to_sheets(data_dict):
     try:
         # Step 1: Initiate POST request to the script deployment
         print("Sending request...")
-        response = urequests.post(WEB_APP_URL, json=payload, headers=headers)
+        response = requests.post(WEB_APP_URL, json=payload, headers=headers)
         
         # Step 2: Manually handle Google Apps Script 302 redirection
         if response.status_code == 302:
             redirect_url = response.headers.get("Location")
             response.close()
             # Send an explicit GET or POST to the target redirected URL
-            response = urequests.get(redirect_url)
+            response = requests.get(redirect_url)
             
         print("Response Code:", response.status_code)
         print("Server Response:", response.text)
