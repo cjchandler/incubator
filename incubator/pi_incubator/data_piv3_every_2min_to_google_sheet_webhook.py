@@ -59,7 +59,7 @@ while True:
     #experiment_state_timestamp save_interval_secs  last_save_timestamp temperature_1_C humidity_1  temperature_2_C egg_turning_on  target_temperature  boost_temperature   cooling_start_temperature   heating_proportional_Cf heating_integral_Cf heating_derivitive_Cf   target_humidity range_humidity  control_change_minimum_secs last_control_change_timestamp   front_turn_switch   rear_turn_switch    top_switch  venting_state   last_venting_timestamp  exhaust_on  humidifyer_on   heater_on   boost_on    CO2ppm  fan_on
 
 
-    data_line  = []
+    data_line  = {}
     data_line["timestamp"] = df['last_save_timestamp'].iloc[-1]
 
     data_line["T1"] = df['temperature_1_C'].iloc[-1] #main control high accuracy thermometer
