@@ -86,6 +86,41 @@ sudo systemctl start myscript.service
 #then check status with 
  sudo systemctl status myscript.service
  
+ 
+ google sheets webhook data loader: 
+make is executable. first make sure the shebang is correct, then (for whatever the name is in this version)
+$chmod +x main_loop_piV2.py 
+#used this command: 
+sudo nano /etc/systemd/system/sheetswebhook.service 
+then filled file like this: 
+
+[Unit]
+Description=main loop Script
+After=multi-user.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/home/carl/Git_Projects/incubator/incubator/pi_incubator/data_piv3_every_2min_to_google_sheet_webhook.py
+Restart=always
+RestartSec = 10
+
+[Install]
+WantedBy=multi-user.target
+
+#then run these commands to start it: 
+sudo systemctl daemon-reload
+sudo systemctl enable sheetswebhook.service
+sudo systemctl start sheetswebhook.service
+
+#then check status with 
+sudo systemctl status sheetswebhook.service
+
+
+ 
+ 
+
+ 
 
 ###the auto updater can't run as root, that makes it harder
 so to do this, make a dir 
