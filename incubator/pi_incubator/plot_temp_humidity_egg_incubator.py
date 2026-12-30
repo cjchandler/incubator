@@ -12,8 +12,8 @@ path = "./datalog/"
 v = "_piV3"
 
 #"2026-03-25_state
-
-df = pd.read_csv( path + "2026-11-12_state"+ v+".csv")
+"2026-12-30_state"
+df = pd.read_csv( path + "today_data"+ v+".csv")
 df['datetime'] = pd.to_datetime(df['last_save_timestamp'], unit='s')
 df = df.set_index('datetime')
 print(df.columns)

@@ -1,0 +1,84 @@
+
+webhook_url_path = "/home/carl/Desktop/googlesheetwebhookurl_piv3.txt"
+WEB_APP_URL = ""
+with open(webhook_url_path, 'r', encoding='utf-8') as f:
+    webhook_url = f.read()
+    webhook_url = webhook_url.strip()
+    print(self.webhook_url)
+
+
+
+
+
+def send_data_to_sheets(data_dict):
+    payload = data_dict
+    headers = {"Content-Type": "application/json"}
+    
+    try:
+        # Step 1: Initiate POST request to the script deployment
+        print("Sending request...")
+        response = urequests.post(WEB_APP_URL, json=payload, headers=headers)
+        
+        # Step 2: Manually handle Google Apps Script 302 redirection
+        if response.status_code == 302:
+            redirect_url = response.headers.get("Location")
+            response.close()
+            # Send an explicit GET or POST to the target redirected URL
+            response = urequests.get(redirect_url)
+            
+        print("Response Code:", response.status_code)
+        print("Server Response:", response.text)
+        response.close()
+        
+    except Exception as e:
+        print("Error encountered:", e)
+
+
+while True: 
+    df = pd.DataFrame()
+    filepath = "/home/carl/Git_Projects/incubator/incubator/pi_incubator/datalog/today_data_piV3.csv"
+    #look at the pandas thing for last timestamp
+    df = pd.read_csv(filepath)
+        
+    #now every 2 min, look at the parameters and end alarms 
+    print( int(time.time())%120 )
+    time.sleep(120) 
+    
+    #repack the data for sheets: 
+    
+    
+    #sheet.appendRow([data.timestamp, data.T1, data.H1 , data.T2,   data.H2,    data.CO2ppm,    data.current_stage_start_timestamp, data.front_switch,  data.rear_switch,   data.centering_switch,  data.start_switch,  data.boost_on,  data.heat12_on, data.humidity_on,   data.venting_on,    data.turning_direction, data.target_temperature_c , data.target_humidity, data.target_CO2ppm]);
+    #experiment_state_timestamp save_interval_secs  last_save_timestamp temperature_1_C humidity_1  temperature_2_C egg_turning_on  target_temperature  boost_temperature   cooling_start_temperature   heating_proportional_Cf heating_integral_Cf heating_derivitive_Cf   target_humidity range_humidity  control_change_minimum_secs last_control_change_timestamp   front_turn_switch   rear_turn_switch    top_switch  venting_state   last_venting_timestamp  exhaust_on  humidifyer_on   heater_on   boost_on    CO2ppm  fan_on
+
+
+    data_line  = []
+    data_line["timestamp"] = df['last_save_timestamp'].iloc[-1]
+
+    data_line["T1"] = df['temperature_1_C'].iloc[-1] #main control high accuracy thermometer
+    data_line["H1"] = df['humidity_1'].iloc[-1] #main humidity
+
+    data_line["T2"] =  df['temperature_2_C'].iloc[-1]#secondary thermometer
+    data_line["H2"] = - 0.92 #second humidity
+
+    data_line["CO2ppm"] = df['CO2ppm'].iloc[-1]
+
+    data_line["current_stage_start_timestamp"] = 1 #when did this incubation process start
+        
+    data_line["front_switch"] = df['front_turn_switch'].iloc[-1]
+    data_line["rear_switch"] = df['rear_turn_switch'].iloc[-1]
+    data_line["centering_switch"] = df['top_switch'].iloc[-1]
+    data_line["start_switch"] = -1
+        
+    data_line["boost_on"] = df['boost_on'].iloc[-1]
+    data_line["heat12_on"] = df['heater_on'].iloc[-1]
+    data_line["humidity_on"] = df['humidifyer_on'].iloc[-1]
+    data_line["venting_on"] = df['exhaust_on'].iloc[-1]
+    data_line["turning_direction"] = 0 #1 is tilting torwards front 
+
+    data_line["target_temperature_C"] = df['target_temperature'].iloc[-1]
+    data_line["target_humidity"] = df['target_humidity'].iloc[-1]
+    data_line["target_CO2ppm"] = -500   
+    
+    send_data_to_sheets(data_line)
+    
+    
