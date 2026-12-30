@@ -20,7 +20,7 @@ with open(webhook_url_path, 'r', encoding='utf-8') as f:
 
 
 def send_data_to_sheets(data_dict):
-	global WEB_APP_URL
+    global WEB_APP_URL
     payload = data_dict
     headers = {"Content-Type": "application/json"}
     
