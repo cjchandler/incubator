@@ -61,7 +61,7 @@ while True:
 
 
     data_line  = {}
-    data_line["timestamp"] = df['last_save_timestamp'].iloc[-1]
+    data_line["timestamp"] = float(df['last_save_timestamp'].iloc[-1])
 
     data_line["T1"] = df['temperature_1_C'].iloc[-1] #main control high accuracy thermometer
     data_line["H1"] = df['humidity_1'].iloc[-1] #main humidity
@@ -73,15 +73,15 @@ while True:
 
     data_line["current_stage_start_timestamp"] = 1 #when did this incubation process start
         
-    data_line["front_switch"] = df['front_turn_switch'].iloc[-1]
-    data_line["rear_switch"] = df['rear_turn_switch'].iloc[-1]
-    data_line["centering_switch"] = df['top_switch'].iloc[-1]
+    data_line["front_switch"] = int(df['front_turn_switch'].iloc[-1])
+    data_line["rear_switch"] = int(df['rear_turn_switch'].iloc[-1])
+    data_line["centering_switch"] = int(df['top_switch'].iloc[-1])
     data_line["start_switch"] = -1
         
-    data_line["boost_on"] = df['boost_on'].iloc[-1]
-    data_line["heat12_on"] = df['heater_on'].iloc[-1]
-    data_line["humidity_on"] = df['humidifyer_on'].iloc[-1]
-    data_line["venting_on"] = df['exhaust_on'].iloc[-1]
+    data_line["boost_on"] = int(df['boost_on'].iloc[-1])
+    data_line["heat12_on"] = int(df['heater_on'].iloc[-1])
+    data_line["humidity_on"] = int(df['humidifyer_on'].iloc[-1])
+    data_line["venting_on"] = int(df['exhaust_on'].iloc[-1])
     data_line["turning_direction"] = 0 #1 is tilting torwards front 
 
     data_line["target_temperature_C"] = df['target_temperature'].iloc[-1]
