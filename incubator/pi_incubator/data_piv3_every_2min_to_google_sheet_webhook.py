@@ -63,13 +63,13 @@ while True:
     data_line  = {}
     data_line["timestamp"] = float(df['last_save_timestamp'].iloc[-1])
 
-    data_line["T1"] = df['temperature_1_C'].iloc[-1] #main control high accuracy thermometer
-    data_line["H1"] = df['humidity_1'].iloc[-1] #main humidity
+    data_line["T1"] = float(df['temperature_1_C'].iloc[-1]) #main control high accuracy thermometer
+    data_line["H1"] = float(df['humidity_1'].iloc[-1]) #main humidity
 
-    data_line["T2"] =  df['temperature_2_C'].iloc[-1]#secondary thermometer
-    data_line["H2"] = - 0.92 #second humidity
+    data_line["T2"] =  float(df['temperature_2_C'].iloc[-1])#secondary thermometer
+    data_line["H2"] = -0.92 #second humidity
 
-    data_line["CO2ppm"] = df['CO2ppm'].iloc[-1]
+    data_line["CO2ppm"] = float(df['CO2ppm'].iloc[-1])
 
     data_line["current_stage_start_timestamp"] = 1 #when did this incubation process start
         
@@ -84,8 +84,8 @@ while True:
     data_line["venting_on"] = int(df['exhaust_on'].iloc[-1])
     data_line["turning_direction"] = 0 #1 is tilting torwards front 
 
-    data_line["target_temperature_C"] = df['target_temperature'].iloc[-1]
-    data_line["target_humidity"] = df['target_humidity'].iloc[-1]
+    data_line["target_temperature_C"] = float(df['target_temperature'].iloc[-1])
+    data_line["target_humidity"] = float(df['target_humidity'].iloc[-1])
     data_line["target_CO2ppm"] = -500   
     
     send_data_to_sheets(data_line)
