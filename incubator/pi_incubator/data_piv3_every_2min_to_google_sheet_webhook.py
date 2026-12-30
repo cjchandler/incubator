@@ -4,7 +4,7 @@ WEB_APP_URL = ""
 with open(webhook_url_path, 'r', encoding='utf-8') as f:
     webhook_url = f.read()
     webhook_url = webhook_url.strip()
-    print(self.webhook_url)
+    print(webhook_url)
 
 
 
@@ -42,7 +42,6 @@ while True:
         
     #now every 2 min, look at the parameters and end alarms 
     print( int(time.time())%120 )
-    time.sleep(120) 
     
     #repack the data for sheets: 
     
@@ -80,5 +79,9 @@ while True:
     data_line["target_CO2ppm"] = -500   
     
     send_data_to_sheets(data_line)
+    
+    print("sent to sheet. now waiting 2 min")
+    time.sleep(120) 
+
     
     
