@@ -8,13 +8,13 @@ utc = timezone('UTC')
 import os
 
 # header with names
-path = "/home/cjchandler/Git_Projects/incubator/incubator/"
+path = "/home/cjchandler/Git_Projects/incubator_public/incubator/pi_incubator/datalog/"
 
-v = "VDP"
+v = "piV2"
 
 #"2026-06-22_state
 
-df = pd.read_csv( path + "2026-08-05_state"+ v+".csv")
+df = pd.read_csv( path + "2026-11-10_state_"+ v+".csv")
 df['datetime'] = pd.to_datetime(df['last_save_timestamp'], unit='s')
 df = df.set_index('datetime')
 print(df)
@@ -31,7 +31,7 @@ final_df.drop(final_df.index[:5], inplace=True)
 # ~ final_df["deltaTthermocouple"] = final_df["thermocouple_1"] - final_df["thermocouple_2"] 
 # ~ final_df = final_df[["temperature_1_C" , "humidity_1", "temperature_2_C" , "humidity_2" , "deltaT" , "deltaTthermocouple", "near_switch" , "far_switch"]].copy()
 
-final_df = final_df[["temperature_2_C" , "humidity_2","temperature_1_C" , "humidity_1","near_switch" , "heater_on","target_temperature",  "far_switch"]].copy()
+final_df = final_df[["temperature_2_C" ,"temperature_1_C" , "humidity_1",  "heater_on","target_temperature",]].copy()
 # ~ final_df = final_df[["near_switch" ,  "far_switch"]].copy()
 
  # ~ state_dict['heating_proportional_Cf'] = 0.2

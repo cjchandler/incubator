@@ -43,7 +43,6 @@ def get_CO2_data():
     ppmCO2 = scd4x.CO2
     T = scd4x.temperature
     H = scd4x.relative_humidity 
-
     return ppmCO2 , T , H 
 
 
