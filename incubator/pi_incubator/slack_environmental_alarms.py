@@ -82,6 +82,8 @@ def check_turning(df):
         valsnear = df[df.columns[18]].to_numpy()
         times = df[df.columns[2]].to_numpy()
 
+        print( "time" , times[-1] - times[0])
+
         if times[-1] - times[0] < 60*60*2:
             print("not enough data for turning alarm to work, time on today_data file = " ,times[-1] - times[0])
             return( 0.511111111111111 , 0.5111111111111111111)  
@@ -97,6 +99,10 @@ def check_turning(df):
                 sumnear += valsnear[a]
                 n += 1.0
 
+        if n == 0: 
+            print("not enough data for turning alarm to work, no times on today_data file within the past 2 hrs" )
+            return( 0.511111111111111 , 0.5111111111111111111)
+
         mean = sumval/n
         meannear = sumnear/n
         # ~ print( " meanfar, meannear " , mean , meannear , n   )
@@ -110,7 +116,7 @@ df = pd.DataFrame()
 filepath = "/home/carl/Git_Projects/incubator/incubator/pi_incubator/datalog/today_data_piV1.csv"
 #look at the pandas thing for last timestamp
 df = pd.read_csv(filepath)
-	
+    
 #now every 2 min, look at the parameters and end alarms 
 print( int(time.time())%120 )
 
@@ -123,14 +129,14 @@ minute = dt_object.minute
 print(hour, minute)
 
 if hour == 9 and minute < 3:
-	send_message(time.ctime() + "piV1 still alive and monitoring the temperature, humdity, and turning")
+    send_message(time.ctime() + "piV1 still alive and monitoring the temperature, humdity, and turning")
 
-	
+    
 print("checking alarms-------------------------------------------------")
 
 #now we also want to check to see that the temperature and humidity are ok
-humidity_max = 0.8 
-humidity_min = 0.65 
+humidity_max = 0.7 
+humidity_min = 0.5 
 T_min = 37.25
 T_max = 37.85
 
@@ -141,22 +147,22 @@ T2 = df[df.columns[5]].iloc[-1] #5 is the temp 2  column
 H2 = df[df.columns[6]].iloc[-1] #6 is the humidity 2 column
 
 if T1 > T_max or T1 < T_min: 
-	send_message(time.ctime() + "piV1 temperature out of range = " + str(T1))
-	
+    send_message(time.ctime() + "piV1 temperature out of range = " + str(T1))
+    
 #chcek the temp are similar
 dT = np.abs(T1 - T2)
 if dT > 0.5:
-	send_message(time.ctime() + "piV1 temperature too spread = " + str(T1) + "  ,  " + str(T2) )
+    send_message(time.ctime() + "piV1 temperature too spread = " + str(T1) + "  ,  " + str(T2) )
 
 if H1 > humidity_max or H1 < humidity_min: 
-	send_message(time.ctime() + "piV1 humidity out of range = " + str(H1))
+    send_message(time.ctime() + "piV1 humidity out of range = " + str(H1))
 
 #we also want to check the turning is working: 
 m1 , m2 = check_turning(df)
 print( "turning = " , m1 , m2)
 
 if m1 > 0.7 or m1 < 0.3:
-	send_message(time.ctime() + "piV1 turning mean 2 = " + str(m2) +" piV1 turning mean 1 = " + str(m1))
+    send_message(time.ctime() + "piV1 turning mean 2 = " + str(m2) +" piV1 turning mean 1 = " + str(m1))
 
 if m2 > 0.7 or m2 < 0.3:
         send_message(time.ctime() + "piV1 turning mean 2 = " + str(m2) +" piV1 turning mean 1 = " + str(m1))
