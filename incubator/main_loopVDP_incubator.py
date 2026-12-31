@@ -58,7 +58,7 @@ def init_state_dict():
     state_dict['egg_turning_on'] = True
 
     
-    state_dict['target_temperature'] =37.6
+    state_dict['target_temperature'] =37.55
     state_dict['boost_temperature'] =36.5 #turn on the big heater if it's below boost temperature. Then the little heater is just fine tuning with pid controls
     state_dict['cooling_start_temperature'] = 38.6
 
@@ -375,7 +375,7 @@ class main_class: #this has all the objects you need
         self.save_data_state_as_needed()
     
         #push to git last update time: 
-        push_latest_timestamp_if_needed( last_update_repo_path, "incubator_VDP.txt" ,  60*2)
+        # ~ push_latest_timestamp_if_needed( last_update_repo_path, "incubator_VDP.txt" ,  60*2)
 
     
 
@@ -395,7 +395,7 @@ while True:
 	mainC.state_dict['humidifyer_on'] = False
 	mainC.state_dict['heater_on'] = False
 	
-	# ~ tilt= 1 #move top towards back wall 
+	# ~ tilt= 1 #1 is move top towards back wall 
 	# ~ mainC.motorTray.runMotor(tilt)
 	# ~ mainC.motorTray.runMotor(tilt)
 	# ~ mainC.motorTray.runMotor(tilt)

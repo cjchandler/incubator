@@ -126,6 +126,9 @@ class main_class: #this has all the objects you need
         self.heaterBoost = heater()
         self.heaterBoost.startup( hubserial, 0 , 2 )# 
        
+        #venter
+        self.vent = heater()
+        self.vent.startup( hubserial, 0 , 3)
         
         self.motorTray = motor_channel(hubserial,  3 ) #turning linear actuator 
         self.motorTray.startup()
@@ -293,9 +296,9 @@ class main_class: #this has all the objects you need
         if now_time.second < 10:  
             if now_time.hour%2 == 0:
                 #tilt rear down, rear switch ==0 
-                self.motorTray.runMotorNoStop(1)
-            else:
                 self.motorTray.runMotorNoStop(-1)
+            else:
+                self.motorTray.runMotorNoStop(1)
                 
 
 
@@ -348,15 +351,18 @@ class main_class: #this has all the objects you need
                 
             self.cycle_fan()
                 #start exhuast fan every 30 min
-            if time.time() - self.state_dict['last_fan_on_timestamp'] > 60*3:
+            if time.time() - self.state_dict['last_fan_on_timestamp'] > 15000000000:
                 self.state_dict['fan_on'] = True
+                
                 self.state_dict['last_fan_on_timestamp'] = time.time()
                 
                 
             #end exhaust fan code 
             if self.state_dict['fan_on'] == True:
-                if time.time() > self.state_dict['last_fan_on_timestamp'] + 60*2:
+                if time.time() > self.state_dict['last_fan_on_timestamp'] + 2:
                     self.state_dict['fan_on'] = False
+                    
+            self.vent.command_heater(self.state_dict['fan_on'])
             
         
         
@@ -380,33 +386,32 @@ class main_class: #this has all the objects you need
 
 
 while True: 
-	
+    
 
-	
-	
-    # ~ try: 
-	print("starting mainC")
-	mainC = main_class()
+    
+    try:
+        # ~ try: 
+        print("starting mainC")
+        mainC = main_class()
 
-	mainC.state_dict['fan_on'] = False
-	mainC.state_dict['humidifyer_on'] = False
-	mainC.state_dict['heater_on'] = False
-	
-	# ~ tilt= 1 #move top towards back wall 
-	# ~ mainC.motorTray.runMotor(tilt)
-	# ~ mainC.motorTray.runMotor(tilt)
-	# ~ mainC.motorTray.runMotor(tilt)
-	# ~ mainC.motorTray.runMotor(tilt)
-	# ~ mainC.motorTray.runMotor(tilt)
-	# ~ mainC.motorTray.runMotor(tilt)
-	# ~ exit()
+        mainC.state_dict['fan_on'] = False
+        mainC.state_dict['humidifyer_on'] = False
+        mainC.state_dict['heater_on'] = False
+        
+        # ~ tilt= -1 #move top towards back wall 
+        # ~ mainC.motorTray.runMotor(tilt)
+        # ~ mainC.motorTray.runMotor(tilt)
+
+        # ~ exit()
 
 
-	while True:
-		
+        while True:
+            
 
-		mainC.do_one_cycle()
-		print("VDP main loop")
+            mainC.do_one_cycle()
+            print("VDP 2 main loop")
+    except:
+        time.sleep(1)
             
     # ~ except:
         # ~ print ("fatal error: restarting")
